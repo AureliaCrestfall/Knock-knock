@@ -27,8 +27,8 @@ namespace Knock_knock.Options
 
             if (settings == null)
             {
-                throw new InvalidOperationException(
-                    "Could not read appsettings.json.");
+                throw new InvalidOperationException("Could not read appsettings.json.");
+                    
             }
 
             

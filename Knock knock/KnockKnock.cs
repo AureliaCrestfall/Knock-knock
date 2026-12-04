@@ -26,7 +26,7 @@ namespace Knock_knock
 
         public KnockKnock()
         {
-            _joke = Jokes[Rng.Next(Jokes.Count)];
+            _joke = Jokes[Random.Shared.Next(Jokes.Count)];
         }
 
         public bool IsFinished => _state == ConversationState.Finished;
@@ -57,7 +57,7 @@ namespace Knock_knock
                         _state = ConversationState.Finished;
                         return FinishedPrefix + _joke.Punchline;
                     }
-                    return $"You are supposed to say: {_joke.Who} who";
+                    return $"You are supposed to say: {_joke.Who} who?";
 
                 default:
                     return FinishedPrefix + "The joke is over.";

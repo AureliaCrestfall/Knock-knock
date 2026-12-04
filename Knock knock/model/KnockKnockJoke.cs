@@ -4,11 +4,11 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Knock_knock
+namespace Knock_knock.model
 {
     public class KnockKnockJoke
     {
-        public string Who { get; set; } = "";
-        public string Punchline { get; set; } = "";
+        public string Who { get; set; }
+        public string Punchline { get; set; }
     }
 }

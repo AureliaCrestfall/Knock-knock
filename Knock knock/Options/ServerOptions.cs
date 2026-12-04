@@ -8,5 +8,7 @@ namespace Knock_knock.Options
 {
     public class ServerOptions
     {
+        public int Port { get; set; }
+        public int MaxClients { get; set; }
     }
 }

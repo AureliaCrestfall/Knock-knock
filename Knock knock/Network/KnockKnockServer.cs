@@ -8,10 +8,8 @@ namespace Knock_knock.Network
 {
     public class KnockKnockServer
     {
-        // One message per line, UTF-8 without BOM
-        private static readonly UTF8Encoding _utf8 = new UTF8Encoding(false);
-
-        // The last line of a conversation (and a rejection) starts with this, so the client knows it is over
+        
+        private static readonly UTF8Encoding _utf8 = new UTF8Encoding(false);    
         private const string FinishedPrefix = "DONE:";
 
         private readonly ServerOptions _options;
@@ -34,10 +32,10 @@ namespace Knock_knock.Network
 
             while (true)
             {
-                // The main thread only waits for new clients...
+                
                 TcpClient client = listener.AcceptTcpClient();
 
-                // _activeClients is changed by many threads, so it is protected with a lock
+                
                 bool hasRoom;
                 lock (_lock)
                 {
@@ -54,7 +52,7 @@ namespace Knock_knock.Network
                     continue;
                 }
 
-                // ...and gives each client to its own thread
+                
                 Thread thread = new Thread(() => HandleClient(client));
                 thread.Start();
             }
@@ -74,17 +72,15 @@ namespace Knock_knock.Network
                     writer.AutoFlush = true;
                     writer.NewLine = "\n";
 
-                    // Every client gets its own KnockKnock, so every client has its own state
                     KnockKnock protocol = new KnockKnock(_jokeSelector.SelectJoke());
                     Send(writer, protocol.Start());
 
                     while (!protocol.IsFinished)
                     {
-                        // One message = one line, no matter how TCP splits up the bytes
                         string? line = reader.ReadLine();
                         if (line == null)
                         {
-                            break; // the client closed the connection
+                            break; 
                         }
 
                         Console.WriteLine($"CLIENT: {line}");
@@ -102,7 +98,7 @@ namespace Knock_knock.Network
             }
             catch (Exception ex)
             {
-                // A client that disconnects must not stop the whole server
+                
                 Console.WriteLine($"Client error: {ex.Message}");
             }
             finally
@@ -130,7 +126,7 @@ namespace Knock_knock.Network
             }
             catch (Exception)
             {
-                // The client is already gone
+                
             }
         }
 

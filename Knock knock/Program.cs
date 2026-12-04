@@ -12,25 +12,19 @@ namespace Knock_knock
         {
             try
             {
-                string settingsFile = Path.Combine(
-                    AppContext.BaseDirectory,
-                    "appsettings.json");
+                string settingsFile = Path.Combine(AppContext.BaseDirectory, "appsettings.json");
 
                 if (!File.Exists(settingsFile))
                 {
-                    throw new FileNotFoundException(
-                        $"Configuration file was not found: {settingsFile}");
+                    throw new FileNotFoundException($"Configuration file was not found: {settingsFile}");
+
                 }
 
                 AppSettings settings = AppSettings.Load(settingsFile);
 
-                IJokeSelector jokeSelector =
-                    CreateJokeSelector(settings);
+                IJokeSelector jokeSelector = CreateJokeSelector(settings);
 
-                KnockKnockServer server =
-                    new KnockKnockServer(
-                        settings.Server,
-                        jokeSelector);
+                KnockKnockServer server = new KnockKnockServer(settings.Server,jokeSelector);
 
                 server.Run();
             }
@@ -50,8 +44,6 @@ namespace Knock_knock
 
                 "Sequential" => new SequentialJokeSelector(settings.Jokes),
 
-                _ => throw new InvalidOperationException(
-                    $"Unknown joke selection strategy: {settings.JokeSelection.Strategy}")
             };
         }
     }

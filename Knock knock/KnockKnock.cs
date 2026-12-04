@@ -29,7 +29,7 @@ namespace Knock_knock
       
         public string Process(string input)
         {
-            string answer = Clean(input);
+            string answer = input.ToLower();
 
             switch (_state)
             {
@@ -42,7 +42,7 @@ namespace Knock_knock
                     return "You are supposed to say: Who's there?";
 
                 case ConversationState.WaitingForWho:
-                    if (answer == Clean($"{_joke.Who} who"))
+                    if (answer == $"{_joke.Who} who".ToLower())
                     {
                         _state = ConversationState.Finished;
                         return _joke.Punchline;
@@ -52,11 +52,6 @@ namespace Knock_knock
                 default:
                     return "The joke is over.";
             }
-        }
-
-        private static string Clean(string text)
-        {
-            return text.Replace('’', '\'').Trim().TrimEnd('?').Trim().ToLower();
         }
     }
 }
